@@ -34,7 +34,32 @@ YouTube sometimes adds a `list` query parameter to video URLs. That can pull pla
 
 ### Firefox
 
-Firefox may need a different packaging flow depending on your version and extension settings.
+This extension can be loaded in Firefox during development and packaged for permanent use.
+
+#### Temporary load (development)
+
+1. Open `about:debugging#/runtime/this-firefox` in Firefox.
+2. Click **Load Temporary Add-on...**.
+3. Select `manifest.json` from this repository.
+4. Open a YouTube video URL with a `list` parameter and verify it is removed.
+
+Notes:
+- Temporary add-ons are removed when Firefox fully restarts.
+- After code changes, click **Reload** for the add-on in `about:debugging`.
+
+#### Permanent install (release)
+
+1. Submit the extension to addons.mozilla.org (AMO) for signing.
+2. Install the signed package in Firefox.
+
+The current `manifest.json` includes Gecko settings so one codebase works in both Chrome and Firefox.
+
+## Firefox usage guide
+
+1. Install the extension with the temporary or signed flow above.
+2. Navigate to any YouTube watch page.
+3. If the URL contains `list=...`, the extension immediately removes that parameter.
+4. Continue browsing videos normally; the extension also re-checks URLs during YouTube in-page navigation.
 
 ## Project files
 
